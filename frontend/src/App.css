@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg-dark:#0b0f14;
+  --panel:#111a24;
+  --muted:#9aa3b2;
+  --accent:#2f9bf0;
+  --accent-2:#1fbfa6;
+  --bubble-user:#2f9bf0;
+  --bubble-bot:#1a2430;
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui;background:var(--bg-dark);color:#e6eef6}
+
+/* HEADER */
+.site-header{
+  padding:18px 28px;
+  background:linear-gradient(90deg,#08121f,#0d1523);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{
+  width:46px;height:46px;
+  background:linear-gradient(135deg,var(--accent),#6dc1ff);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#00182a;
+}
+.site-header h1{font-size:19px;margin:0}
+
+/* GRID */
+.main-grid{
+  display:grid;
+  grid-template-columns:260px 1fr 300px;
+  gap:20px;padding:22px;
+}
+
+/* LEFT PANEL */
+.panel{
+  background:var(--panel);
+  border-radius:12px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.left-col .quicks button{
+  width:100%;padding:12px;margin:8px 0;
+  text-align:left;font-size:15px;font-weight:500;
+  border:none;border-radius:8px;color:#dceafe;
+  background:#15202b;cursor:pointer;
+}
+.left-col .quicks button:hover{background:#223242}
+
+/* CHAT WINDOW */
+.chat-window{
+  height:66vh;overflow-y:auto;
+  background:#101820;border-radius:14px;
+  padding:16px;border:1px solid rgba(255,255,255,0.05);
+}
+
+.bubble{
+  max-width:78%;
+  padding:14px 16px;
+  margin:10px 0;
+  border-radius:14px;
+  font-size:15px;
+  line-height:1.5;
+  word-wrap:break-word;
+  white-space:pre-wrap;
+}
+
+.bubble.user{
+  margin-left:auto;
+  background:linear-gradient(90deg,var(--accent),#68c1ff);
+  color:#002236;
+  font-weight:600;
+}
+
+.bubble.bot{
+  background:#16202b;
+  border:1px solid rgba(255,255,255,0.05);
+  color:#d9edff;
+}
+
+/* INPUT */
+.composer{display:flex;gap:12px;margin-top:14px}
+.composer input{
+  flex:1;padding:14px;border-radius:10px;
+  background:#1a232e;border:none;color:#e6eef6;
+}
+.composer button{
+  padding:12px 20px;border:none;border-radius:10px;
+  background:linear-gradient(90deg,var(--accent),#68c1ff);
+  color:#00182a;font-weight:700;cursor:pointer;
+}
+
+/* FAQ RIGHT COLUMN */
+.faq-item{margin-bottom:12px}
+.faq-q{width:100%;background:transparent;border:none;color:#dff4ff;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.faq-a{color:var(--muted);padding:6px 0;font-size:14px;line-height:1.4}
+
+/* RAISE QUERY FORM */
+.query-box input,.query-box textarea{
+  width:100%;padding:12px;margin-top:8px;border-radius:8px;
+  background:#162029;border:1px solid rgba(255,255,255,0.07);color:white;
+}
+.query-box button{
+  margin-top:12px;width:100%;padding:12px;
+  border:none;border-radius:8px;
+  background:linear-gradient(90deg,var(--accent-2),#2fffd6);
+  color:#00231c;font-weight:600;cursor:pointer;
+}
+
+/* FOOTER */
+.site-footer{text-align:center;padding:12px;color:var(--muted);font-size:13px}
+/* --- POPUP MODAL OVERLAY --- */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* --- MODAL CARD BOX --- */
+.modal-card {
+  background: #111a24;
+  width: 380px;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  animation: pop 0.25s ease-out;
+}
+
+/* Smooth pop-in animation */
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Input + Textarea Fields */
+.modal-card input,
+.modal-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 6px 0 12px;
+  border-radius: 8px;
+  background: #162029;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #dbe9ff;
+  font-size: 14px;
+}
+
+/* Modal Title */
+.modal-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 20px;
+  color: #e8f3ff;
+}
+
+/* Buttons Row */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Cancel Button */
+.modal-actions .ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #a7b4c7;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Submit Button (Dark Theme Gradient) */
+.modal-actions button[type="submit"] {
+  background: linear-gradient(90deg, #2f9bf0, #4fc6ff);
+  color: #001829;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Raise Query Button styling */
+.raise-query-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2f9bf0, #4fc6ff);
+  color: #002236;
+  font-weight: 600;
+  cursor: pointer;
+}
+.raise-query-btn:hover {
+  opacity: 0.9;
+}

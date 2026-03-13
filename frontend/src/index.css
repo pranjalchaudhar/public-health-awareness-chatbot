@@ -1,0 +1,48 @@
+:root{
+  --bg:#f4f7fb;
+  --panel:#ffffff;
+  --accent:#0b6cff;
+  --muted:#6b7280;
+  --green:#07a678;
+}
+
+*{box-sizing:border-box}
+body,html,#root{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+
+.app-shell{
+  display:flex;flex-direction:column;height:100vh;background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 100%);
+}
+
+.app-header{
+  height:76px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;background:var(--panel);box-shadow:0 2px 6px rgba(11,108,255,0.06);
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0bb3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold}
+.brand h1{margin:0;font-size:18px}
+.brand .sub{margin:0;font-size:12px;color:var(--muted)}
+
+.header-right .status{font-size:12px;color:var(--muted)}
+
+.chat-area{display:flex;flex:1;gap:16px;padding:20px}
+
+.left-panel{
+  width:260px;background:var(--panel);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(16,24,40,0.04)
+}
+.left-panel h3{margin:0 0 8px 0}
+.left-panel button{display:block;width:100%;margin:6px 0;padding:8px;border-radius:8px;border:none;background:#f1f5f9;cursor:pointer}
+.left-panel .small{font-size:12px;color:var(--muted);margin-top:12px}
+
+.messages-panel{flex:1;display:flex;flex-direction:column;gap:12px}
+.messages{flex:1;background:var(--panel);padding:18px;border-radius:12px;overflow:auto;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+.msg-row{display:flex;margin:8px 0}
+.msg-row.you{justify-content:flex-end}
+.bubble{max-width:70%;padding:12px 14px;border-radius:12px;background:#f1f8ff}
+.msg-row.you .bubble{background:linear-gradient(90deg,var(--accent),#0bb3ff);color:white}
+
+.composer{display:flex;gap:12px;align-items:center}
+.composer textarea{flex:1;min-height:56px;resize:none;padding:12px;border-radius:10px;border:1px solid #e6eef8;background:white}
+.composer-controls{display:flex;align-items:center;gap:8px}
+.send-btn{background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+
+.app-footer{height:44px;background:transparent;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}

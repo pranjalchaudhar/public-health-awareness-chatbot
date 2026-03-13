@@ -1,0 +1,5 @@
+flask
+sentence-transformers
+numpy
+twilio
+flask-cors
